@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node102 Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-view" id="loginView">
+        <div class="login-panel">
+          <div>
+            <p class="eyebrow">Node102</p>
+            <h1>เข้าสู่ระบบแชท</h1>
+            <p class="muted">ใช้บัญชีที่ผู้ดูแลสร้างให้ เพื่อคุยส่วนตัวหรือคุยในกลุ่ม</p>
+          </div>
+
+          <form id="loginForm" class="stack">
+            <label>
+              ชื่อผู้ใช้
+              <input id="loginUsername" name="username" autocomplete="username" required />
+            </label>
+            <label>
+              รหัสผ่าน
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="primary-button" type="submit">เข้าสู่ระบบ</button>
+            <p class="message" id="loginMessage"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="chat-view hidden" id="chatView">
+        <aside class="sidebar">
+          <div class="profile-block">
+            <div class="avatar" id="myAvatar">U</div>
+            <div>
+              <p class="eyebrow" id="roleLabel">User</p>
+              <h2 id="myName">ผู้ใช้</h2>
+              <p class="muted" id="myUsername">@username</p>
+            </div>
+          </div>
+
+          <form id="nameForm" class="inline-form">
+            <input id="displayNameInput" maxlength="32" placeholder="เปลี่ยนชื่อที่แสดง" />
+            <button type="submit">บันทึก</button>
+          </form>
+
+          <section class="admin-panel hidden" id="adminPanel">
+            <div class="section-title">
+              <h3>สร้างบัญชี</h3>
+              <span>Admin</span>
+            </div>
+            <form id="createUserForm" class="stack compact">
+              <input id="newUsername" placeholder="username เช่น user01" />
+              <input id="newDisplayName" placeholder="ชื่อที่แสดง" />
+              <input id="newPassword" placeholder="รหัสผ่าน หรือเว้นว่างให้สุ่ม" />
+              <button type="submit">สร้างบัญชี</button>
+            </form>
+            <div class="credential-box hidden" id="credentialBox">
+              <p id="credentialText"></p>
+              <button id="copyCredentialButton" type="button">คัดลอก user/password</button>
+            </div>
+          </section>
+
+          <section class="group-panel">
+            <div class="section-title">
+              <h3>Groups</h3>
+              <span>Chat</span>
+            </div>
+            <form id="createGroupForm" class="inline-form">
+              <input id="newGroupName" maxlength="40" placeholder="ชื่อกลุ่ม" />
+              <button type="submit">สร้าง</button>
+            </form>
+            <div class="group-list" id="groupList"></div>
+          </section>
+
+          <div class="section-title">
+            <h3>User list</h3>
+            <button id="refreshButton" type="button">รีเฟรช</button>
+          </div>
+          <div class="user-list" id="userList"></div>
+
+          <button class="ghost-button" id="logoutButton" type="button">ออกจากระบบ</button>
+        </aside>
+
+        <section class="conversation">
+          <header class="chat-header">
+            <button class="back-button" id="backToUsersButton" type="button">← User list</button>
+            <div>
+              <p class="eyebrow">สนทนากับ</p>
+              <h2 id="activeChatName">เลือกผู้ใช้หรือกลุ่มจากรายการ</h2>
+            </div>
+            <form class="invite-form hidden" id="inviteForm">
+              <select id="inviteUserSelect" aria-label="Invite user"></select>
+              <button type="submit">Invite</button>
+            </form>
+            <div class="status-pill" id="chatStatus">พร้อมใช้งาน</div>
+          </header>
+
+          <div class="messages" id="messages">
+            <div class="empty-state">เลือกชื่อจาก User list หรือ Groups เพื่อเริ่มคุย</div>
+          </div>
+
+          <form class="composer" id="messageForm">
+            <input id="messageInput" maxlength="1000" placeholder="พิมพ์ข้อความ..." disabled />
+            <button id="sendButton" type="submit" disabled>ส่ง</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
